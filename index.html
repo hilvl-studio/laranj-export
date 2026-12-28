@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Laranj Export</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" id="desc" content="Мандарины, апельсины и лимоны из Марокко контейнерами: сорта, сезоны, расчёт загрузки и заявка.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2016);--ink:light-dark(#10301f,#f3f7ee);--soft:light-dark(#4b6455,#b3c6b8);--line:light-dark(#d3ddd4,#2b4536);--off:light-dark(#e9efe8,#1b3626);
+--orange:#ff8c1a;--green:#10301f;--leaf:#1f7a45;--blue:#3532c4;--sun:#ffd15c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.logo{font-family:"Dela Gothic One","Arial Black",system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.1vw,52px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:20px}
+p{margin:0;max-width:62ch}a{color:inherit}svg{display:block}
+.band{padding:clamp(48px,6.5vw,92px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.lead{margin-top:14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:2px solid var(--green);border-radius:6px;background:var(--green);color:#fff;font:600 17px/1.2 "Golos Text",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--blue);border-color:var(--blue)}.btn.line{background:#ffae3a;color:var(--green)}.btn.line:hover{background:#ffd15c}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.dark :focus-visible{outline-color:var(--sun)}
+
+/* переключатель языка */
+.lang{display:flex;border:2px solid var(--green);border-radius:6px;overflow:hidden}
+.lang button{min-width:44px;height:44px;border:0;background:none;color:var(--green);font:600 15px "Golos Text",system-ui,sans-serif;cursor:pointer}
+.lang button:hover{background:#fff3}.lang button[aria-pressed=true]{background:var(--green);color:#fff}.lang :focus-visible{outline-offset:-5px;outline-color:#fff}
+
+/* первый экран */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(800px,50vw);background:linear-gradient(#ff8412,#ffb23e 62%);color:var(--green);padding:0 max(5vw,16px,calc((100vw - 1240px)/2))}
+.hero>svg{position:absolute;z-index:-1}
+#land{inset:auto 0 0;width:100%;height:max(470px,32.7vw)}
+#branch{right:0;top:84px;width:min(52vw,800px);overflow:visible}
+header{display:flex;align-items:center;gap:28px;padding:22px 0}
+.logo{font-size:23px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.pitch{max-width:min(620px,48vw);padding-top:34px}
+.pitch p{margin:18px 0 26px;font-size:18px;font-weight:500;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.now{background:var(--blue);color:#fff;padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline}
+.now b{font:400 21px/1.2 "Dela Gothic One","Arial Black",sans-serif}
+
+/* сорта */
+.sorts{list-style:none;margin:34px 0 0;padding:0}
+.sorts li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.25fr);gap:16px 34px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.sorts p{color:var(--soft);font-size:16px;margin-top:6px}
+.spec{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;font-size:15px;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:13px;text-align:center;color:var(--soft)}
+.cal i{display:block;height:34px;border-radius:4px;background:var(--off);margin-bottom:5px}
+.cal .cur{color:var(--ink);font-weight:700}.cal .cur i{outline:2px solid var(--ink);outline-offset:1px}
+.fine{font-size:14px;color:var(--soft);margin-top:18px}
+
+/* контейнер */
+.dark{background:var(--green);color:#fff}.dark .lead,.dark .fine{color:#bdd2c3}
+.box{display:flex;margin:34px 0 28px}
+.unit{flex:0 0 clamp(26px,5vw,64px);border-radius:8px 0 0 8px;background:repeating-linear-gradient(90deg,#c9d3cc 0 5px,#aab8af 5px 9px)}
+.hold{flex:1;padding:clamp(6px,1vw,12px);background:#f2f5f1;border:solid #c9d3cc;border-width:6px 0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,.6vw,8px)}
+.door{flex:0 0 10px;background:linear-gradient(#c9d3cc 48.5%,#10301f 48.5% 51.5%,#c9d3cc 51.5%);border-radius:0 8px 8px 0}
+.pal{aspect-ratio:1/1.2;border-radius:3px;background:radial-gradient(circle at 38% 34%,#fff9 0 9%,transparent 11%),radial-gradient(circle,var(--c) 0 56%,transparent 59%) #b98249;background-size:33.33% 25%;box-shadow:inset 0 0 0 2px #8b5b2c}
+.pal.no{background:none;box-shadow:inset 0 0 0 2px #bccabf}
+.build{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 56px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;align-content:start}
+.row{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:center;min-height:58px;border-bottom:1px solid #ffffff2b}
+.row>i{width:18px;height:18px;border-radius:50%;background:var(--c)}
+.step{display:flex;align-items:center}
+.step button{width:44px;height:44px;border:0;border-radius:6px;background:#ffffff1f;color:#fff;font:600 22px/1 "Golos Text",sans-serif;cursor:pointer}
+.step button:hover:enabled{background:var(--orange);color:var(--green)}.step button:disabled{opacity:.35;cursor:default}
+.step output{width:36px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;align-content:start}
+.big{font-size:clamp(34px,4.4vw,56px);color:var(--orange);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum small{display:block;font-size:15px;color:#bdd2c3;margin-top:4px}
+.sum label,.note{grid-column:1/-1}
+.note{background:var(--sun);color:var(--green);border-radius:6px;padding:12px 16px;font-size:15px;font-weight:500}
+.note.ok{background:#ffffff14;color:#fff}
+label{display:block;font-size:15px;font-weight:600}
+input,select{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:2px solid var(--green);border-radius:6px;background:#fff;color:var(--green);font:500 16px "Golos Text",system-ui,sans-serif;color-scheme:light}
+
+/* карта */
+.geo{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);padding-left:max(5vw,16px,calc((100vw - 1240px)/2));overflow:hidden}
+.geo>div:first-child{padding-block:clamp(48px,6.5vw,92px)}
+.geo .lead{color:#d9d8ff}
+.geo ul{list-style:none;padding:0;margin:26px 0 0}.geo li{padding:11px 0;border-top:1px solid #ffffff38;font-size:16px;color:#e4e3ff}.geo li b{color:#fff}
+.map{position:relative;align-self:end;aspect-ratio:780/600}.map svg{width:100%;height:100%}
+.map span{position:absolute;transform:translate(17px,-50%);font-size:15px;font-weight:700;line-height:1.1;color:var(--green);white-space:nowrap}
+.map span.l{transform:translate(calc(-100% - 17px),-50%)}.map span.u{transform:translate(-50%,calc(-100% - 12px))}.map span.port{color:#fff}
+
+/* путь */
+.way{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.way svg{width:100%;height:auto;border-radius:8px;margin-bottom:16px}
+.way p{font-size:16px;color:var(--soft);margin-top:6px}.way b{display:block;margin-top:12px;font-size:15px;font-weight:600;padding-top:10px;border-top:2px solid var(--orange)}
+
+/* заявка */
+.ask{background:var(--orange);color:var(--green);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.ask form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.sheet{background:#fff;color:var(--green);border-radius:4px;padding:28px;box-shadow:12px 12px 0 #d96a00}
+.sheet pre{margin:14px 0 22px;font:16px/1.6 "Golos Text",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{background:var(--green);color:#fff;padding-block:44px!important;display:flex;flex-wrap:wrap;gap:20px 56px}
+footer p{font-size:16px;color:#d5e3d9}footer .fine{flex-basis:100%;margin:0;max-width:none;color:#a9c2b1}
+
+@media(max-width:1020px){.way{grid-template-columns:repeat(6,minmax(0,1fr))}.way li{grid-column:span 2}.way li:nth-child(n+4){grid-column:span 3}.way li:nth-child(n+4) svg{aspect-ratio:2.2}
+.sorts li{grid-template-columns:120px minmax(0,1fr)}.sorts .cal{grid-column:1/-1}.build,.ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1020px){header{flex-wrap:wrap;gap:4px;padding:16px 0 0}nav{order:3;width:100%;overflow-x:auto;gap:22px;scrollbar-width:none}nav a{flex:none}.pitch{max-width:none;padding-top:22px}.hero{min-height:0;padding-bottom:min(74vw,560px)}#branch{top:auto;bottom:-3vw;width:min(86vw,660px)}#land{height:min(80vw,600px)}}
+@media(min-width:1021px) and (max-width:1330px){.kas{display:none}}
+@media(max-width:820px){.geo{grid-template-columns:minmax(0,1fr);padding-left:0}.geo>div:first-child{padding:48px max(5vw,16px) 20px}}
+@media(max-width:560px){.pick{grid-template-columns:minmax(0,1fr)}.sorts li{grid-template-columns:84px minmax(0,1fr);gap:14px 16px}.ask form{grid-template-columns:minmax(0,1fr)}.acts .btn{width:100%}
+.way{grid-template-columns:minmax(0,1fr)}.way li,.way li:nth-child(n+4){grid-column:auto}.way svg{aspect-ratio:2.2}.map span{font-size:13px;transform:translate(8px,-50%)}.map span.l{transform:translate(calc(-100% - 8px),-50%)}.sheet{padding:20px;box-shadow:6px 6px 0 #d96a00}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<section class="hero">
+<svg id="land" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<svg id="branch" viewBox="0 0 800 640" role="img" aria-label="Ветка с мандаринами и разрезанный плод на фоне Атласских гор"></svg>
+<header><a class="logo" href="#">Laranj Export</a>
+<nav><a href="#sorta" data-t="n1">Сорта и сезон</a><a href="#konteiner" data-t="n2">Контейнер</a><a href="#regiony" data-t="n3">Регионы</a><a href="#kontrol" data-t="n4">Контроль</a><a href="#zayavka" data-t="n5">Заявка</a></nav><div class="lang" id="lang" role="group" aria-label="Язык"><button type="button" data-l="ru" lang="ru" aria-label="Русский">RU</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button></div></header>
+<div class="pitch"><h1 data-t="h1">Цитрусовые из Марокко контейнерами в ваш порт</h1>
+<p data-t="sub">Мандарины, апельсины и лимоны для импортёров и торговых сетей. Собираем, упаковываем и отгружаем рефконтейнерами с октября по июль.</p>
+<div class="acts"><a class="btn" href="#konteiner" data-t="b1">Собрать контейнер</a><a class="btn line" href="#sorta" data-t="b2">Смотреть сорта</a></div></div>
+</section>
+<section class="band now"><span id="nowl"></span><b id="nowt"></b></section>
+
+<section class="band" id="sorta"><h2 data-t="sh">Шесть сортов закрывают сезон с октября по июль</h2>
+<ul class="sorts" id="list"></ul>
+<p class="fine" data-t="sf">Сроки типичные, погода сдвигает их на 2–3 недели. Калибр и температура ориентировочные, точные значения указываются в спецификации партии.</p></section>
+
+<section class="band dark" id="konteiner"><h2 data-t="ch">Соберите свой контейнер</h2>
+<p class="lead" data-t="cl">40-футовый рефрижератор, вид сверху: 20 паллет 1000 × 1200 мм. Сорта можно смешивать, если им подходит одна температура.</p>
+<div class="box" role="img" id="boxl"><div class="unit"></div><div class="hold" id="hold"></div><div class="door"></div></div>
+<div class="build"><div class="pick" id="pick"></div>
+<div class="sum"><div><div class="big" id="tons"></div><small data-t="tn">тонн нетто</small></div><div><div class="big" id="ctn"></div><small data-t="cs">коробок</small></div>
+<label><span data-t="mo">Месяц отгрузки</span><select id="month"></select></label><div class="note" id="note" aria-live="polite"></div></div></div>
+<p class="fine" data-t="cf">Расчёт: мандарины и лимоны в коробках по 10 кг, 100 на паллете; апельсины по 15 кг, 70 на паллете.</p></section>
+
+<section class="geo" id="regiony"><div><h2 data-t="gh">Сады в шести районах, четыре порта отгрузки</h2>
+<p class="lead" data-t="gl">Урожай созревает неодновременно, поэтому отгрузка переходит из района в район.</p>
+<ul><li data-t="g1"><b>Сус.</b> Долина у Агадира, ранние клементины и поздние мандарины</li><li data-t="g2"><b>Беркан.</b> Северо-восток, клементин с сильным ароматом</li><li data-t="g3"><b>Гарб и Лукос.</b> Атлантические равнины, апельсины</li><li data-t="g4"><b>Тадла и Хауз.</b> Предгорья Атласа, апельсины и мандарины</li></ul></div>
+<div class="map" id="map"></div></section>
+
+<section class="band" id="kontrol"><h2 data-t="wh">От дерева до борта: что происходит с партией</h2>
+<ol class="way" id="way"></ol></section>
+
+<section class="band ask" id="zayavka"><div><h2 data-t="ah">Заявка на отгрузку</h2>
+<p style="margin-top:14px" data-t="al">Состав контейнера уже подставлен из расчёта выше. Добавьте порт и базис поставки.</p>
+<form id="form"><label><span data-t="f1">Компания</span><input id="company" autocomplete="organization" data-p="p1" placeholder="Название"></label><label><span data-t="f2">Контактное лицо</span><input id="person" autocomplete="name" data-p="p2" placeholder="Имя"></label>
+<label><span data-t="f3">Телефон или почта</span><input id="contact" data-p="p3" placeholder="Как с вами связаться"></label><label><span data-t="f4">Порт назначения</span><input id="dest"></label>
+<label><span data-t="f5">Базис поставки</span><select id="inco"><option>CFR</option><option>CIF</option><option>FOB</option></select></label><label><span data-t="f6">Порт погрузки</span><select id="pol"></select></label></form></div>
+<div class="sheet"><h3 data-t="tx">Текст заявки</h3><pre id="text"></pre><button class="btn" id="copy" type="button">Скопировать заявку</button></div></section>
+
+<footer class="band"><div><div class="logo">Laranj Export</div><p style="margin-top:8px" data-t="fo">Экспорт цитрусовых из Марокко</p></div>
+<p><span data-t="fa">Агадир, Марокко</span><br>+212 555 01 23 45</p><p>sales@laranj.example<br><span data-t="fh">Пн–Пт, 9:00–18:00 (GMT+1)</span></p>
+<p class="fine" data-t="fm">Это макет: название, контакты, районы закупки и условия приведены для примера, отправка заявки не подключена.</p></footer>
+
+<script>{
+const $=i=>document.getElementById(i),ord=[9,10,11,0,1,2,3,4,5,6,7,8];
+const ruP=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+// тексты трёх языков; ключи static совпадают с data-t в разметке
+const T={
+ru:{loc:'ru-RU',M:['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],MF:['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],
+ now:m=>`Сейчас в сезоне, ${m}:`,off:m=>`${m[0].toUpperCase()+m.slice(1)}, межсезонье:`,offT:'принимаем заявки на октябрь',
+ size:'Калибр',mm:'мм',deg:(a,b)=>`+${a}…+${b} °C`,season:'Сезон: ',rem:'убрать паллету',add:'добавить паллету',loaded:(a,b)=>`Загружено ${a} из ${b} паллет`,
+ empty:'Контейнер пуст: добавьте паллеты.',mix:'Лимонам нужно от +11 °C, остальным не выше +8 °C. Отправьте их отдельным контейнером.',outS:(m,l)=>`Не сезон на ${m}: ${l}.`,
+ ok:r=>`Режим ${r} подходит всем сортам.`,full:'Контейнер полный.',free:n=>`Свободно ${n} ${ruP(n,'место','места','мест')}.`,
+ req:m=>`Прошу рассчитать поставку: 1 × 40' рефрижератор, месяц отгрузки: ${m}.`,pal:n=>ruP(n,'паллета','паллеты','паллет'),ctn:n=>ruP(n,'коробка','коробки','коробок'),t:'т',net:'т нетто',total:'Всего: ',pol:'Порт погрузки: ',inc:'Базис: ',dst:'Порт назначения: ',
+ copy:'Скопировать заявку',copied:'Скопировано',manual:'Текст выделен, нажмите Ctrl+C',dest:'Новороссийск',ports:['Агадир','Касабланка','Танжер-Мед','Надор'],zones:['Сус','Хауз','Тадла','Гарб','Лукос','Беркан'],
+ sorts:[['Клементин','Без косточек, легко чистится. Открывает сезон, поздний сорт Нур продлевает его до февраля.'],['Надоркотт','Поздний мандарин, он же Афурер. Яркая гладкая кожура, плотная сочная мякоть.'],['Навел','Столовый апельсин с характерным «пупком». Без косточек, крупный, для розничной выкладки.'],['Салустиана','Сладкий апельсин с тонкой кожурой. Хорош и для стола, и для свежего сока.'],['Марок Лейт','Поздний апельсин типа Валенсия. Много сока, держит поставки весной и в начале лета.'],['Лимон','Тонкая ароматная цедра и высокая кислотность. Едет отдельно: ему нужно теплее.']],
+ way:[['Сбор','Плоды срезают секатором вручную, с проверкой сахара и кислотности.','Журнал обработок сада'],['Упаковка','Мойка, сортировка, калибровка и маркировка каждой коробки.','Упаковочный лист'],['Охлаждение','Партию доводят до температуры перевозки ещё до погрузки.','Лист температур'],['Контроль','Проверка качества Morocco Foodex и фитосанитарный осмотр ONSSA.','Сертификат соответствия, фитосанитарный сертификат'],['Погрузка','Контейнер пломбируют, внутрь кладут регистратор температуры.','Коносамент, инвойс, сертификат происхождения']],
+ static:{}},
+en:{loc:'en-GB',M:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MF:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ now:m=>`In season now, ${m}:`,off:m=>`${m}, off season:`,offT:'taking requests for October',
+ size:'Size',mm:'mm',deg:(a,b)=>`+${a} to +${b} °C`,season:'Season: ',rem:'remove a pallet',add:'add a pallet',loaded:(a,b)=>`${a} of ${b} pallets loaded`,
+ empty:'The container is empty: add some pallets.',mix:'Lemons need at least +11 °C, everything else no more than +8 °C. Ship them in a separate container.',outS:(m,l)=>`Out of season in ${m}: ${l}.`,
+ ok:r=>`A setting of ${r} suits every variety on board.`,full:'The container is full.',free:n=>`${n} pallet ${n==1?'space':'spaces'} free.`,
+ req:m=>`Please quote for 1 × 40' reefer container, shipping month: ${m}.`,pal:n=>n==1?'pallet':'pallets',ctn:n=>n==1?'carton':'cartons',t:'t',net:'t net',total:'Total: ',pol:'Port of loading: ',inc:'Incoterm: ',dst:'Port of destination: ',
+ copy:'Copy the request',copied:'Copied',manual:'Text selected, press Ctrl+C',dest:'Novorossiysk',ports:['Agadir','Casablanca','Tanger Med','Nador'],zones:['Souss','Haouz','Tadla','Gharb','Loukkos','Berkane'],
+ sorts:[['Clementine','Seedless and easy to peel. Opens the season, and the late Nour variety carries it into February.'],['Nadorcott','A late mandarin, also known as Afourer. Bright smooth peel, firm and juicy flesh.'],['Navel','A table orange with the distinctive navel. Seedless and large, made for retail display.'],['Salustiana','A sweet, thin-skinned orange. Good for the table and for fresh juice.'],['Maroc Late','A late orange of the Valencia type. Very juicy, it keeps supply going through spring and early summer.'],['Lemon','Thin fragrant peel and high acidity. Travels separately because it needs a warmer setting.']],
+ way:[['Harvest','Fruit is clipped by hand after sugar and acidity checks.','Orchard treatment log'],['Packing','Washing, sorting, sizing and labelling of every carton.','Packing list'],['Cooling','The lot is brought down to transport temperature before loading.','Temperature record'],['Inspection','Quality control by Morocco Foodex and plant health inspection by ONSSA.','Certificate of conformity, phytosanitary certificate'],['Loading','The container is sealed with a temperature logger inside.','Bill of lading, invoice, certificate of origin']],
+ static:{desc:'Mandarins, oranges and lemons from Morocco by the container: varieties, seasons, load calculator and quote request.',lang:'Language',alt:'A branch of mandarins and a cut fruit in front of the Atlas Mountains',
+ n1:'Varieties and season',n2:'Container',n3:'Regions',n4:'Inspection',n5:'Request',h1:'Moroccan citrus by the container, to your port',sub:'Mandarins, oranges and lemons for importers and retail chains. We pick, pack and ship in reefer containers from October to July.',b1:'Build a container',b2:'See the varieties',
+ sh:'Six varieties cover the season from October to July',sf:'Typical dates; the weather can shift them by 2–3 weeks. Sizes and temperatures are indicative, exact values are set in the specification for each lot.',
+ ch:'Build your container',cl:'A 40-foot reefer seen from above: 20 pallets of 1000 × 1200 mm. Varieties can be mixed if one temperature suits them all.',tn:'tonnes net',cs:'cartons',mo:'Shipping month',cf:'Basis: mandarins and lemons in 10 kg cartons, 100 per pallet; oranges in 15 kg cartons, 70 per pallet.',
+ gh:'Orchards in six districts, four ports of loading',gl:'Fruit ripens at different times, so shipping moves from one district to the next.',g1:'<b>Souss.</b> The valley near Agadir, early clementines and late mandarins',g2:'<b>Berkane.</b> The north-east, clementines with a strong aroma',g3:'<b>Gharb and Loukkos.</b> Atlantic plains, oranges',g4:'<b>Tadla and Haouz.</b> The foothills of the Atlas, oranges and mandarins',
+ wh:'From tree to ship: what happens to each lot',ah:'Shipment request',al:'The container load is already filled in from the calculator above. Add the port and the delivery terms.',f1:'Company',f2:'Contact person',f3:'Phone or email',f4:'Port of destination',f5:'Delivery terms',f6:'Port of loading',p1:'Name',p2:'Full name',p3:'How to reach you',tx:'Request text',
+ fo:'Moroccan citrus exports',fa:'Agadir, Morocco',fh:'Mon–Fri, 9:00–18:00 (GMT+1)',fm:'This is a mock-up: the name, contacts, sourcing districts and terms are examples, and sending the request is not connected.'}},
+fr:{loc:'fr-FR',M:['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc'],MF:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+ now:m=>`En saison actuellement, ${m} :`,off:m=>`${m[0].toUpperCase()+m.slice(1)}, hors saison :`,offT:'demandes ouvertes pour octobre',
+ size:'Calibre',mm:'mm',deg:(a,b)=>`+${a} à +${b} °C`,season:'Saison : ',rem:'retirer une palette',add:'ajouter une palette',loaded:(a,b)=>`${a} palettes chargées sur ${b}`,
+ empty:'Le conteneur est vide : ajoutez des palettes.',mix:'Les citrons demandent au moins +11 °C, les autres fruits +8 °C au plus. Expédiez-les dans un conteneur séparé.',outS:(m,l)=>`Hors saison en ${m} : ${l}.`,
+ ok:r=>`Une consigne de ${r} convient à toutes les variétés chargées.`,full:'Le conteneur est plein.',free:n=>`${n} ${n<2?'emplacement libre':'emplacements libres'}.`,
+ req:m=>`Merci de nous établir une offre pour 1 conteneur frigorifique de 40', mois d’expédition : ${m}.`,pal:n=>n<2?'palette':'palettes',ctn:n=>n<2?'colis':'colis',t:'t',net:'t net',total:'Total : ',pol:'Port de chargement : ',inc:'Incoterm : ',dst:'Port de destination : ',
+ copy:'Copier la demande',copied:'Copié',manual:'Texte sélectionné, appuyez sur Ctrl+C',dest:'Novorossiïsk',ports:['Agadir','Casablanca','Tanger Med','Nador'],zones:['Souss','Haouz','Tadla','Gharb','Loukkos','Berkane'],
+ sorts:[['Clémentine','Sans pépins et facile à éplucher. Elle ouvre la saison, que la variété tardive Nour prolonge jusqu’en février.'],['Nadorcott','Mandarine tardive, aussi appelée Afourer. Peau lisse et vive, chair ferme et juteuse.'],['Navel','Orange de table au « nombril » caractéristique. Sans pépins, gros calibre, idéale en rayon.'],['Salustiana','Orange douce à peau fine. Convient à la table comme au jus frais.'],['Maroc Late','Orange tardive de type Valencia. Très juteuse, elle assure les livraisons au printemps et en début d’été.'],['Citron','Zeste fin et parfumé, forte acidité. Il voyage à part, car il lui faut plus de chaleur.']],
+ way:[['Récolte','Les fruits sont coupés à la main, après contrôle du sucre et de l’acidité.','Registre des traitements du verger'],['Emballage','Lavage, tri, calibrage et étiquetage de chaque colis.','Liste de colisage'],['Froid','Le lot est amené à la température de transport avant le chargement.','Relevé de températures'],['Contrôle','Contrôle qualité de Morocco Foodex et inspection phytosanitaire de l’ONSSA.','Certificat de conformité, certificat phytosanitaire'],['Chargement','Le conteneur est plombé, avec un enregistreur de température à bord.','Connaissement, facture, certificat d’origine']],
+ static:{desc:'Mandarines, oranges et citrons du Maroc par conteneur : variétés, saisons, calcul du chargement et demande d’offre.',lang:'Langue',alt:'Une branche de mandarines et un fruit coupé devant les montagnes de l’Atlas',
+ n1:'Variétés et saison',n2:'Conteneur',n3:'Régions',n4:'Contrôle',n5:'Demande',h1:'Les agrumes du Maroc par conteneur, jusqu’à votre port',sub:'Mandarines, oranges et citrons pour les importateurs et la grande distribution. Récolte, emballage et expédition en conteneurs frigorifiques d’octobre à juillet.',b1:'Composer un conteneur',b2:'Voir les variétés',
+ sh:'Six variétés couvrent la saison d’octobre à juillet',sf:'Dates habituelles, que la météo peut décaler de 2 à 3 semaines. Calibres et températures indicatifs, les valeurs exactes figurent dans la spécification du lot.',
+ ch:'Composez votre conteneur',cl:'Un conteneur frigorifique de 40 pieds vu de dessus : 20 palettes de 1000 × 1200 mm. Les variétés peuvent être mélangées si une même température leur convient.',tn:'tonnes net',cs:'colis',mo:'Mois d’expédition',cf:'Base de calcul : mandarines et citrons en colis de 10 kg, 100 par palette ; oranges en colis de 15 kg, 70 par palette.',
+ gh:'Des vergers dans six zones, quatre ports de chargement',gl:'Les fruits mûrissent à des moments différents : les expéditions passent d’une zone à l’autre.',g1:'<b>Souss.</b> La vallée près d’Agadir, clémentines précoces et mandarines tardives',g2:'<b>Berkane.</b> Le nord-est, clémentines très parfumées',g3:'<b>Gharb et Loukkos.</b> Plaines atlantiques, oranges',g4:'<b>Tadla et Haouz.</b> Le piémont de l’Atlas, oranges et mandarines',
+ wh:'De l’arbre au navire : le parcours de chaque lot',ah:'Demande d’expédition',al:'Le chargement est déjà repris du calcul ci-dessus. Ajoutez le port et les conditions de livraison.',f1:'Société',f2:'Interlocuteur',f3:'Téléphone ou e-mail',f4:'Port de destination',f5:'Conditions de livraison',f6:'Port de chargement',p1:'Raison sociale',p2:'Nom et prénom',p3:'Comment vous joindre',tx:'Texte de la demande',
+ fo:'Export d’agrumes du Maroc',fa:'Agadir, Maroc',fh:'Lun–ven, 9 h–18 h (GMT+1)',fm:'Ceci est une maquette : le nom, les contacts, les zones d’achat et les conditions sont donnés à titre d’exemple, et l’envoi de la demande n’est pas connecté.'}}};
+let L=T.ru;
+// m: месяцы сезона (0 = январь), t: диапазон температуры, kg/box: вес коробки и коробок на паллете
+const S=[
+{k:'46–69',t:[4,8],m:[9,10,11,0,1],c:'#ff7a00',p:'#ff9a2e',r:46,kg:10,box:100},
+{k:'50–74',t:[4,8],m:[0,1,2,3],c:'#f4511e',p:'#ff7a3a',r:49,kg:10,box:100},
+{k:'70–92',t:[2,8],m:[10,11,0,1,2],c:'#ff9800',p:'#ffb443',r:62,kg:15,box:70},
+{k:'64–84',t:[2,8],m:[11,0,1,2,3],c:'#ffa51f',p:'#ffc460',r:56,kg:15,box:70},
+{k:'64–84',t:[2,8],m:[3,4,5,6],c:'#f58a07',p:'#ffa530',r:56,kg:15,box:70},
+{k:'53–72',t:[11,14],m:[10,11,0,1,2,3,4],c:'#ffd21f',p:'#fff08a',r:50,kg:10,box:100}];
+const nm=i=>L.sorts[i][0];
+const cur=new Date().getMonth(),inS=(s,m)=>s.m.includes(m);
+
+// рисунок плода в разрезе
+const half=(x,y,r,c,p,n=10,a0=0)=>{let g=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r*.91}" fill="#fff3d6"/>`;
+ for(let i=0;i<n;i++){const w=2*Math.PI/n,a=a0+i*w,q=.13*w+.04,P=(R,t)=>`${(x+R*Math.cos(t)).toFixed(1)} ${(y+R*Math.sin(t)).toFixed(1)}`,R=r*.8;
+  g+=`<path d="M${P(r*.17,a+w/2)}L${P(R,a+q)}A${R} ${R} 0 0 1 ${P(R,a+w-q)}Z" fill="${p}" stroke="${p}" stroke-width="${r*.05}" stroke-linejoin="round"/>`;
+  for(const f of[.32,.52,.7])g+=`<path d="M${P(r*.5,a+w*f)}L${P(r*.7,a+w*f)}" stroke="#fff" stroke-opacity=".5" stroke-width="${r*.025}" stroke-linecap="round"/>`}
+ return g};
+let uid=0;
+const whole=(x,y,r,c,d,rx=1)=>{const i='f'+uid++;return`<clipPath id="${i}"><ellipse cx="${x}" cy="${y}" rx="${r*rx}" ry="${r*.94}"/></clipPath><g clip-path="url(#${i})"><rect x="${x-r*1.4}" y="${y-r}" width="${r*2.8}" height="${r*2}" fill="${d}"/><circle cx="${x-r*.2}" cy="${y-r*.22}" r="${r*1.02}" fill="${c}"/><ellipse cx="${x-r*.42}" cy="${y-r*.46}" rx="${r*.3}" ry="${r*.17}" transform="rotate(-38 ${x-r*.42} ${y-r*.46})" fill="#fff" fill-opacity=".45"/>${[[.1,.1],[.35,-.2],[-.1,.4],[.3,.4],[-.5,.15],[.05,-.35],[.5,.12],[-.25,-.05]].map(([a,b])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="${r*.018}" fill="${d}"/>`).join('')}</g>`};
+const leaf=(x,y,l,a,c='#1f7a45',c2='#14592f')=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${l*.25} ${-l*.3} ${l*.75} ${-l*.28} ${l} 0C${l*.75} ${l*.28} ${l*.25} ${l*.3} 0 0Z" fill="${c}"/><path d="M0 0C${l*.25} ${l*.3} ${l*.75} ${l*.28} ${l} 0Z" fill="${c2}"/><path d="M0 0H${l*.92}" stroke="#6dbb7c" stroke-width="2.5"/></g>`;
+const star=(x,y,r)=>`<path d="M${[...Array(10)].map((_,i)=>{const R=i%2?r*.42:r,t=-Math.PI/2+i*Math.PI/5;return(x+R*Math.cos(t)).toFixed(1)+' '+(y+R*Math.sin(t)).toFixed(1)}).join('L')}Z" fill="#1f7a45"/>`;
+
+$('branch').innerHTML=leaf(560,150,230,196)+leaf(690,104,150,222,'#2b8f54','#1a6a3b')+
+`<path d="M830 60C720 90 640 130 560 160S400 200 330 262" fill="none" stroke="#5a3a1c" stroke-width="15" stroke-linecap="round"/><path d="M560 160C570 200 580 220 576 262" fill="none" stroke="#5a3a1c" stroke-width="10"/>`+
+leaf(420,205,210,166,'#2b8f54','#1a6a3b')+whole(636,400,168,'#ff6a00','#d94a00')+star(600,254,30)+leaf(600,250,190,-14)+leaf(590,250,170,28,'#2b8f54','#1a6a3b')+
+whole(330,392,142,'#ff7d0a','#e05400')+star(322,268,26)+leaf(326,264,170,205)+leaf(330,262,130,-40)+
+`<ellipse cx="478" cy="612" rx="150" ry="22" fill="#10301f" fill-opacity=".35"/>`+half(478,500,122,'#f25c05','#ff9a2e',10,.2);
+
+// пейзаж
+{const tree=(x,y,s,k)=>`<ellipse cx="${x+s*.25}" cy="${y+s*.62}" rx="${s*1.05}" ry="${s*.2}" fill="#0b2416" fill-opacity=".4"/><rect x="${x-s*.07}" y="${y+s*.3}" width="${s*.14}" height="${s*.34}" fill="#5a3a1c"/><circle cx="${x}" cy="${y-s*.06}" r="${s*.62}" fill="#14592f"/><circle cx="${x-s*.12}" cy="${y-s*.16}" r="${s*.5}" fill="#1f7a45"/>${[[-.35,-.1],[.05,-.35],[.3,.05],[-.1,.12],[-.3,-.42],[.36,-.28],[.12,.36]].map(([a,b])=>`<circle cx="${x+a*s}" cy="${y+b*s}" r="${s*.075}" fill="#ff8c1a"/>`).join('')}`;
+let t='';[[268,24,58],[312,38,92],[374,58,140],[452,84,204]].forEach(([y,s,g],r)=>{for(let x=-20+(r%2)*g/2;x<1480;x+=g)t+=tree(x,y,s)});
+$('land').innerHTML=`<defs><linearGradient id="far" x2="0" y2="1"><stop stop-color="#b8527a"/><stop offset="1" stop-color="#f08a4b"/></linearGradient></defs>
+<circle cx="820" cy="150" r="118" fill="#ffe08a"/>
+<path d="M0 250L110 222 210 236 330 196 420 214 540 160 590 176 640 120 730 30 800 84 850 62 960 150 1080 70 1170 128 1260 52 1350 120 1440 90V300H0Z" fill="url(#far)"/>
+<path d="M730 30L778 67 760 80 740 66 722 88 704 72 684 72ZM850 62L884 88 866 92 850 82 832 96 818 77ZM1080 70L1122 98 1104 106 1086 92 1068 108 1042 97ZM1260 52L1300 82 1284 96 1262 80 1246 98 1218 84Z" fill="#fff4e0"/>
+<path d="M0 230C180 170 330 214 520 200S860 172 1040 206 1300 178 1440 204V330H0Z" fill="#c4572a"/>
+<g class="kas" transform="translate(455 -8)"><g fill="#e07a3c"><path d="M150 214V160h26v-10h10v10h12v-10h10v10h22v54ZM230 214v-34h70v34Z"/></g><g fill="#7c2f16"><path d="M178 214v-22a8 8 0 0 1 16 0v22ZM250 196h8v10h-8ZM274 196h8v10h-8ZM160 172h6v10h-6ZM212 172h6v10h-6Z"/></g></g>
+<path d="M0 246C240 216 460 238 700 230S1180 214 1440 240V470H0Z" fill="#5f9a3c"/><path d="M0 330C300 300 700 324 1440 300V470H0Z" fill="#3d7d36"/>${t}`}
+
+// сейчас в сезоне и список сортов
+function sorts(){
+const a=S.map((s,i)=>i).filter(i=>inS(S[i],cur)),m=L.MF[cur];$('nowl').textContent=a.length?L.now(m):L.off(m);$('nowt').textContent=a.length?a.map(nm).join(', '):L.offT;
+$('list').innerHTML=S.map((s,j)=>{const lem=j==5,b=lem?`<path d="M6 62C10 54 16 52 20 44 36 14 92 14 106 44c4 8 10 10 14 18-4 8-10 10-14 18-14 30-70 30-86 0-4-8-10-10-14-18Z" fill="${s.c}"/><path d="M20 80c16 30 72 30 86 0 4-8 10-10 14-18-30 26-80 30-104 12Z" fill="#eab308"/><ellipse cx="46" cy="42" rx="14" ry="6" transform="rotate(-24 46 42)" fill="#fff" fill-opacity=".6"/>`:whole(64,64,s.r,s.c,'#d95a00',1.04)+star(64,64-s.r*.86,s.r*.17)+leaf(64,64-s.r*.86,44,-24);
+return`<li><svg viewBox="0 -16 170 140" aria-hidden="true">${b}${half(122,80,s.r*.68,s.c,s.p,lem?9:10)}</svg><div><h3>${nm(j)}</h3><p>${L.sorts[j][1]}</p><div class="spec"><span>${L.size} ${s.k} ${L.mm}</span><span>${L.deg(...s.t)}</span></div></div>
+<div class="cal" role="img" aria-label="${L.season}${ord.filter(m=>inS(s,m)).map(m=>L.MF[m]).join(', ')}">${ord.map(m=>`<div class="${m==cur?'cur':''}"><i${inS(s,m)?` style="background:${s.c}"`:''}></i>${L.M[m]}</div>`).join('')}</div></li>`}).join('');}
+
+// контейнер
+const N=20,q=S.map(()=>0);let mon=S.slice(0,5).some(s=>inS(s,cur))?cur:9;
+{const a=S.map((s,i)=>i).filter(i=>i<5&&inS(S[i],mon));q[a[0]]=a[1]==null?20:12;if(a[1]!=null)q[a[a.length>2?2:1]]=8}
+function controls(){
+$('month').innerHTML=ord.map(m=>`<option value="${m}"${m==mon?' selected':''}>${L.MF[m]}</option>`).join('');
+$('pick').innerHTML=S.map((s,i)=>`<div class="row" style="--c:${s.c}"><i></i><span>${nm(i)}</span><div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="${nm(i)}: ${L.rem}">−</button><output id="q${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="${nm(i)}: ${L.add}">+</button></div></div>`).join('');}
+const nf=x=>x.toLocaleString(L.loc,{maximumFractionDigits:1}).replace(/\u202f/g,'\u00a0');
+function draw(){
+ const use=S.map((s,i)=>({...s,n:nm(i),q:q[i]})).filter(s=>s.q),tot=q.reduce((a,b)=>a+b,0),ct=use.reduce((a,s)=>a+s.q*s.box,0),t=use.reduce((a,s)=>a+s.q*s.box*s.kg/1000,0);
+ $('hold').innerHTML=use.flatMap(s=>Array(s.q).fill(`<div class="pal" style="--c:${s.c}"></div>`)).concat(Array(N-tot).fill('<div class="pal no"></div>')).join('');
+ $('hold').style.gridAutoFlow='column';$('hold').style.gridTemplateRows='auto auto';
+ $('boxl').setAttribute('aria-label',L.loaded(tot,N));
+ S.forEach((s,i)=>$('q'+i).textContent=q[i]);
+ document.querySelectorAll('.step button').forEach(b=>b.disabled=b.dataset.d>0?tot>=N:!q[b.dataset.i]);
+ $('tons').textContent=nf(t);$('ctn').textContent=nf(ct);
+ const lo=Math.max(...use.map(s=>s.t[0])),hi=Math.min(...use.map(s=>s.t[1])),out=use.filter(s=>!inS(s,mon)).map(s=>s.n),w=[];
+ if(!tot)w.push(L.empty);
+ if(tot&&lo>hi)w.push(L.mix);
+ if(out.length)w.push(L.outS(L.MF[mon],out.join(', ')));
+ const n=$('note');n.className=w.length?'note':'note ok';
+ n.textContent=w.length?w.join(' '):L.ok(L.deg(lo,hi))+' '+(tot<N?L.free(N-tot):L.full);
+ const v=i=>$(i).value.trim(),R=[L.req(L.MF[mon]),'',...use.map(s=>`${s.n}${L==T.fr?' :':':'} ${s.q} ${L.pal(s.q)}, ${nf(s.q*s.box*s.kg/1000)} ${L.t}`),`${L.total}${nf(ct)} ${L.ctn(ct)}, ${nf(t)} ${L.net}`,'',L.pol+v('pol'),`${L.inc}${v('inco')} ${v('inco')=='FOB'?v('pol'):v('dest')}`];
+ if(v('inco')=='FOB'&&v('dest'))R.push(L.dst+v('dest'));
+ const who=[v('company'),v('person'),v('contact')].filter(Boolean);if(who.length)R.push('',who.join(', '));
+ $('text').textContent=R.join('\n')}
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q[b.dataset.i]+=+b.dataset.d;draw()}});
+$('month').addEventListener('change',e=>{mon=+e.target.value;draw()});
+$('form').addEventListener('input',draw);$('form').addEventListener('submit',e=>e.preventDefault());
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('text').textContent);b.textContent=L.copied}catch{getSelection().selectAllChildren($('text'));b.textContent=L.manual}setTimeout(()=>b.textContent=L.copy,2500)});
+
+// карта: береговая линия Natural Earth
+function map(){const G=[[L.zones[0],96,508,''],[L.zones[1],163,413,''],[L.zones[2],285,350,''],[L.zones[3],312,178,''],[L.zones[4],322,108,''],[L.zones[5],589,140,'l']],P=[[L.ports[0],41,519,'l'],[L.ports[1],192,237,'l'],[L.ports[2],350,29,'l'],[L.ports[3],543,85,'u']],
+pos=(x,y)=>`left:${((x+140)/7.8).toFixed(2)}%;top:${(y/6).toFixed(2)}%`,
+tr=(x,y)=>[[-13,-4],[0,0],[-6,13]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="9" fill="#1f7a45"/><circle cx="${x+a-2}" cy="${y+b-2}" r="3" fill="#ffe08a"/>`).join('');
+$('map').innerHTML=`<svg viewBox="-140 0 780 600" aria-hidden="true"><path d="M-0.4,605L11.6,586.2L23.4,571.7L31.5,558.7L37.2,545.6L40.5,524.5L38.3,516.2L29.4,502.8L23.2,499.1L21.6,492.8L24.8,481.4L24.8,461.9L26.7,430.9L36.7,405.6L61.3,372.3L65.9,358.8L68.6,336.9L68.8,329.2L99.6,298.2L117.7,274.2L124,268.5L139.9,257.6L195.3,233.5L226.6,216.4L245,203.9L255.8,189.1L286.1,130.5L315.8,47.4L318.2,37.6L331.4,34.8L340.9,33.7L348.5,30.7L357.7,24.2L366.6,26.8L362.2,31.1L362.2,41.4L368.5,53.5L379.5,67.1L399.8,84.2L415.5,91L437.9,95.2L463.8,87.7L478.4,87.5L485.7,84.3L493.3,89.1L508.1,90.5L522.2,88L533,80.8L539.8,72.7L540.8,76.7L541.1,81.1L543.3,83.7L547.3,94.2L549.8,98.2L557.9,97.6L564.9,99.6L580.8,98.7L596.2,100.4L611.4,102.2L619.2,101.4L637.3,93.3L645,87.2L645,605Z" fill="#ff9d3b" stroke="#ffd9a0" stroke-width="3"/>
+${[[205,470,34],[245,448,40],[290,428,44],[340,402,46],[392,372,42],[440,338,38],[482,300,30]].map(([x,y,s])=>`<path d="M${x-s} ${y+s*.6}L${x} ${y-s*.7} ${x+s} ${y+s*.6}Z" fill="#d9652a"/><path d="M${x} ${y-s*.7}L${x+s} ${y+s*.6}H${x+s*.15}Z" fill="#b34a1c"/><path d="M${x} ${y-s*.7}l${s*.3} ${s*.39}-${s*.3}-${s*.08}-${s*.3} ${s*.08}Z" fill="#fff4e0"/>`).join('')}
+<g fill="none" stroke="#10301f" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"><path d="M96 508L41 519M163 413Q150 320 192 237M285 350Q220 310 192 237M312 178Q250 190 192 237M322 108L350 29M589 140L543 85"/></g>
+${G.map(g=>tr(g[1]+(g[3]?12:0),g[2])).join('')}${P.map(p=>`<circle cx="${p[1]}" cy="${p[2]}" r="10" fill="#fff" stroke="#10301f" stroke-width="4"/>`).join('')}</svg>`+
+G.map(g=>`<span class="${g[3]}" style="${pos(g[1],g[2])}">${g[0]}</span>`).join('')+P.map(p=>`<span class="port ${p[3]}" style="${pos(p[1],p[2])}">${p[0]}</span>`).join('')}
+
+// путь партии
+function way(){const crate=(x,y,w,h)=>[0,1,2,3].map(i=>`<circle cx="${x+w*(.14+i*.24)}" cy="${y+2}" r="${w*.125}" fill="${i%2?'#ff7a00':'#f4651a'}"/>`).join('')+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c98d4f"/><path d="M${x} ${y+h*.48}h${w}" stroke="#8b5b2c" stroke-width="4"/><path d="M${x+5} ${y}v${h}M${x+w-5} ${y}v${h}" stroke="#a06d38" stroke-width="10"/>`;
+const A=[
+['#ffc24d',`<path d="M-200 170Q120 130 440 170V200H-200Z" fill="#5f9a3c"/><rect x="102" y="116" width="14" height="50" fill="#5a3a1c"/><circle cx="109" cy="82" r="56" fill="#14592f"/><circle cx="98" cy="73" r="45" fill="#1f7a45"/>${[[70,70],[100,48],[128,76],[92,96],[118,112],[70,102],[140,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#ff8c1a"/>`).join('')}${crate(160,142,62,34)}`],
+['#3532c4',`${crate(34,140,82,40)}${crate(124,140,82,40)}${crate(80,82,82,40)}`],
+['#9fd8e8',`<rect x="52" y="34" width="136" height="166" fill="#e8f7fb"/><rect x="52" y="34" width="136" height="18" fill="#5fb0c7"/>${crate(76,150,88,36)}<g stroke="#3532c4" stroke-width="5" stroke-linecap="round">${[0,60,120].map(a=>`<path transform="rotate(${a} 120 94)" d="M120 68V120M112 74l8 7 8-7M112 114l8-7 8 7" fill="none"/>`).join('')}</g>`],
+['#ff8c1a',`<rect x="66" y="26" width="112" height="156" fill="#d96a00"/><rect x="58" y="18" width="112" height="156" fill="#fff"/><path d="M74 44h64M74 62h80M74 80h80M74 98h52" stroke="#9db3a4" stroke-width="6"/><circle cx="142" cy="136" r="28" fill="none" stroke="#1f7a45" stroke-width="6"/><path d="M129 136l10 10 17-20" fill="none" stroke="#1f7a45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`],
+['#ffd15c',`<circle cx="190" cy="50" r="24" fill="#ff8c1a"/><path d="M-200 156H440V200H-200Z" fill="#3532c4"/>${[[62,96,'#ff8c1a'],[96,96,'#1f7a45'],[130,96,'#f4511e'],[79,74,'#3532c4'],[113,74,'#ff8c1a']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="32" height="20" fill="${c}"/>`).join('')}<path d="M168 62h28v56h-28Z" fill="#fff"/><path d="M174 72h16v8h-16Z" fill="#10301f"/><path d="M28 118H218L200 166H48Z" fill="#10301f"/><path d="M-210 170q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V200H-210Z" fill="#4f4ce0"/>`]];
+$('way').innerHTML=A.map((a,i)=>`<li><svg viewBox="0 0 240 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${a[0]}">${a[1]}</svg><h3>${L.way[i][0]}</h3><p>${L.way[i][1]}</p><b>${L.way[i][2]}</b></li>`).join('')}
+
+// смена языка: русские тексты берутся из разметки, выбор запоминается в браузере
+document.querySelectorAll('[data-t]').forEach(e=>T.ru.static[e.dataset.t]=e.innerHTML);
+document.querySelectorAll('[data-p]').forEach(e=>T.ru.static[e.dataset.p]=e.placeholder);
+Object.assign(T.ru.static,{desc:$('desc').content,lang:'Язык',alt:$('branch').getAttribute('aria-label')});
+function setLang(l){
+ const was=L.dest,X=(L=T[l]).static,pol=Math.max(0,$('pol').selectedIndex);
+ document.documentElement.lang=l;$('desc').content=X.desc;$('lang').setAttribute('aria-label',X.lang);$('branch').setAttribute('aria-label',X.alt);
+ document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=X[e.dataset.t]);
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=X[e.dataset.p]);
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+ $('pol').innerHTML=L.ports.map(p=>`<option>${p}</option>`).join('');$('pol').selectedIndex=pol;
+ if($('dest').value==was)$('dest').value=L.dest;
+ $('copy').textContent=L.copy;sorts();controls();draw();map();way()}
+$('lang').addEventListener('click',e=>{const l=e.target.dataset.l;if(l){setLang(l);try{localStorage.setItem('laranj-lang',l)}catch{}}});
+$('dest').value=T.ru.dest;
+{let l='ru';try{l=localStorage.getItem('laranj-lang')}catch{}setLang(T[l]?l:'ru')}
+}</script></body></html>
